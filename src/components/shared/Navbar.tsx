@@ -26,11 +26,20 @@ export function Navbar({ activeProjectId = "project-1" }: NavbarProps) {
   const [portfolioOpen, setPortfolioOpen] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 36);
+    const onScroll = () => setScrolled(window.scrollY > 24);
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
+
+  useEffect(() => {
+    if (!portfolioOpen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setPortfolioOpen(false);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [portfolioOpen]);
 
   const activeProject =
     PORTFOLIO_PROJECTS.find((p) => p.id === activeProjectId) ??
@@ -40,37 +49,37 @@ export function Navbar({ activeProjectId = "project-1" }: NavbarProps) {
     <header
       className={`fixed inset-x-0 top-0 z-40 transition-all duration-300 ${
         scrolled
-          ? "border-b border-bronze-400/20 bg-obsidian-950/92 py-3 shadow-2xl backdrop-blur-md"
-          : "bg-gradient-to-b from-obsidian-950/85 via-obsidian-950/40 to-transparent py-4"
+          ? "border-b border-bronze-400/25 bg-obsidian-950/95 py-3 shadow-2xl backdrop-blur-md"
+          : "bg-gradient-to-b from-obsidian-950/95 via-obsidian-950/75 to-transparent py-3.5"
       }`}
     >
-      <div className="mx-auto flex max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
         {/* Brand & Portfolio Switcher */}
-        <div className="relative flex items-center gap-3">
+        <div className="flex shrink-0 items-center gap-3">
           <Link
             href="/"
             className="flex items-center gap-2.5 text-travertine-50 focus:outline-none"
           >
-            <span className="flex h-9 w-9 items-center justify-center rounded-full border border-bronze-400/50 bg-obsidian-900/90 text-bronze-300">
+            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-bronze-400/50 bg-obsidian-900 text-bronze-300">
               <Building2 className="h-4 w-4" />
             </span>
-            <div className="leading-tight">
-              <span className="block font-serif text-base font-semibold tracking-wide text-travertine-50 sm:text-lg">
+            <div className="leading-tight whitespace-nowrap">
+              <span className="block font-serif text-base font-semibold tracking-wide text-travertine-50 xl:text-lg">
                 High Rise Presentation
               </span>
-              <span className="block text-[10px] font-medium uppercase tracking-[0.22em] text-bronze-300">
+              <span className="block text-[9px] font-medium uppercase tracking-[0.2em] text-bronze-300 xl:text-[10px]">
                 Mekala Vamsi · Project 01
               </span>
             </div>
           </Link>
 
           {/* Portfolio Switcher */}
-          <div className="relative hidden sm:block">
+          <div className="relative z-40 hidden sm:block">
             <button
               type="button"
               onClick={() => setPortfolioOpen((v) => !v)}
               aria-expanded={portfolioOpen}
-              className="flex items-center gap-1.5 rounded-full border border-travertine-100/20 bg-obsidian-900/75 px-3 py-1.5 text-xs font-medium text-travertine-100 transition hover:border-bronze-400/60 hover:text-bronze-300"
+              className="flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border border-travertine-100/20 bg-obsidian-900/90 px-3 py-1.5 text-xs font-medium text-travertine-100 transition hover:border-bronze-400/60 hover:text-bronze-300"
             >
               <span>Projects (1/4)</span>
               <ChevronDown
@@ -86,7 +95,7 @@ export function Navbar({ activeProjectId = "project-1" }: NavbarProps) {
                   className="fixed inset-0 z-30"
                   onClick={() => setPortfolioOpen(false)}
                 />
-                <div className="absolute left-0 z-40 mt-2 w-72 overflow-hidden rounded-xl border border-bronze-400/25 bg-obsidian-950/95 p-2 shadow-2xl backdrop-blur-xl">
+                <div className="absolute left-0 z-50 mt-2 w-72 overflow-hidden rounded-xl border border-bronze-400/25 bg-obsidian-950/95 p-2 shadow-2xl backdrop-blur-xl">
                   <p className="px-3 py-1.5 text-[10px] font-semibold uppercase tracking-[0.22em] text-bronze-300">
                     Development Portfolio
                   </p>
@@ -136,22 +145,22 @@ export function Navbar({ activeProjectId = "project-1" }: NavbarProps) {
         {/* Desktop Links */}
         <nav
           aria-label="Primary Navigation"
-          className="hidden items-center gap-6 lg:flex"
+          className="hidden items-center gap-3.5 lg:flex xl:gap-5"
         >
           {NAV_LINKS.map((item) => (
             <a
               key={item.href}
               href={item.href}
-              className="text-[11px] font-medium uppercase tracking-[0.18em] text-travertine-100/80 transition hover:text-bronze-300"
+              className="whitespace-nowrap text-[11px] font-medium uppercase tracking-[0.14em] text-travertine-100/85 transition hover:text-bronze-300"
             >
               {item.label}
             </a>
           ))}
           <a
             href="#contact"
-            className="rounded-full bg-bronze-400 px-5 py-2 text-[11px] font-semibold uppercase tracking-[0.18em] text-obsidian-950 transition hover:bg-bronze-300"
+            className="shrink-0 whitespace-nowrap rounded-full bg-bronze-400 px-4 py-2 text-[11px] font-semibold uppercase tracking-[0.16em] text-obsidian-950 transition hover:bg-bronze-300"
           >
-            Private Enquiry
+            Enquire
           </a>
         </nav>
 
@@ -160,7 +169,7 @@ export function Navbar({ activeProjectId = "project-1" }: NavbarProps) {
           type="button"
           onClick={() => setMobileOpen((v) => !v)}
           aria-label={mobileOpen ? "Close menu" : "Open menu"}
-          className="flex h-10 w-10 items-center justify-center rounded-full border border-travertine-100/20 bg-obsidian-900/80 text-travertine-50 lg:hidden"
+          className="flex h-10 w-10 items-center justify-center rounded-full border border-travertine-100/20 bg-obsidian-900/90 text-travertine-50 lg:hidden"
         >
           {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
         </button>
@@ -168,8 +177,8 @@ export function Navbar({ activeProjectId = "project-1" }: NavbarProps) {
 
       {/* Mobile Drawer */}
       {mobileOpen ? (
-        <div className="border-t border-bronze-400/20 bg-obsidian-950/98 px-4 pb-6 pt-4 backdrop-blur-xl lg:hidden">
-          <div className="mb-4 rounded-xl border border-travertine-100/10 bg-obsidian-900/80 p-3">
+        <div className="border-t border-bronze-400/20 bg-obsidian-950/95 px-4 pb-6 pt-4 backdrop-blur-xl lg:hidden">
+          <div className="mb-4 rounded-xl border border-travertine-100/15 bg-obsidian-900/85 p-3">
             <p className="mb-2 text-[10px] font-semibold uppercase tracking-[0.2em] text-bronze-300">
               Portfolio Switcher
             </p>
@@ -182,7 +191,7 @@ export function Navbar({ activeProjectId = "project-1" }: NavbarProps) {
                   className={`rounded-lg border px-2.5 py-2 text-xs ${
                     proj.id === activeProject.id
                       ? "border-bronze-400/60 bg-bronze-400/15 text-bronze-300"
-                      : "border-travertine-100/10 text-travertine-200/75"
+                      : "border-travertine-100/15 text-travertine-200/75"
                   }`}
                 >
                   <span className="font-semibold">
@@ -202,7 +211,7 @@ export function Navbar({ activeProjectId = "project-1" }: NavbarProps) {
                 key={item.href}
                 href={item.href}
                 onClick={() => setMobileOpen(false)}
-                className="rounded-lg border border-travertine-100/10 px-3 py-2.5 text-xs font-medium uppercase tracking-[0.14em] text-travertine-100 hover:border-bronze-400/50 hover:text-bronze-300"
+                className="rounded-lg border border-travertine-100/15 px-3 py-2.5 text-xs font-medium uppercase tracking-[0.14em] text-travertine-100 hover:border-bronze-400/50 hover:text-bronze-300"
               >
                 {item.label}
               </a>

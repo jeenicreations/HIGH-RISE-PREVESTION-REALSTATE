@@ -123,7 +123,7 @@ export function ContactSection() {
               </div>
 
               {/* Editable Contact Configuration Details */}
-              <div className="mt-5 space-y-3.5 rounded-2xl border border-travertine-100/12 bg-obsidian-900/75 p-5">
+              <div className="mt-5 space-y-3.5 rounded-2xl border border-travertine-100/15 bg-obsidian-900/75 p-5">
                 <div className="flex items-start gap-3">
                   <User className="mt-0.5 h-4 w-4 shrink-0 text-bronze-400" />
                   <div>

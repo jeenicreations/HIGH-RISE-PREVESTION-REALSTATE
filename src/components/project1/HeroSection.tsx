@@ -23,7 +23,7 @@ export function HeroSection() {
           aria-hidden="true"
           className="h-full w-full object-cover opacity-15 blur-[3px] scale-105"
         />
-        <div className="absolute inset-0 bg-gradient-to-br from-obsidian-950 via-obsidian-950/92 to-forest-950/85" />
+        <div className="absolute inset-0 bg-gradient-to-br from-obsidian-950 via-obsidian-950/95 to-forest-950/85" />
       </div>
 
       {/* Main Asymmetric Editorial Canvas */}
@@ -71,7 +71,7 @@ export function HeroSection() {
           </div>
 
           {/* Stylish Advisor Pill linking to Contact */}
-          <div className="mt-10 flex items-center gap-4">
+          <div className="mt-10 flex flex-wrap items-center gap-4 pb-2">
             <a
               href="#contact"
               className="group inline-flex items-center gap-3.5 rounded-full border border-bronze-400/30 bg-obsidian-900/75 py-1.5 pl-1.5 pr-5 backdrop-blur-md transition hover:border-bronze-400/70"
@@ -91,7 +91,7 @@ export function HeroSection() {
                 </p>
               </div>
             </a>
-            <span className="text-[11px] text-travertine-200/50">
+            <span className="text-[11px] text-travertine-200/55">
               {PROJECT_1_HERO.footnote}
             </span>
           </div>
@@ -137,8 +137,8 @@ export function HeroSection() {
       </div>
 
       {/* Bottom Architectural Key Strip (web-native hairline band instead of PDF pills) */}
-      <div className="relative z-10 border-t border-travertine-100/12 bg-obsidian-900/70 backdrop-blur-md">
-        <div className="mx-auto grid max-w-7xl grid-cols-2 divide-x divide-travertine-100/10 px-4 sm:px-6 md:grid-cols-4 lg:px-8">
+      <div className="relative z-10 border-t border-travertine-100/15 bg-obsidian-900/70 backdrop-blur-md">
+        <div className="mx-auto grid max-w-7xl grid-cols-2 divide-x divide-travertine-100/10 px-4 pr-16 sm:px-6 sm:pr-20 md:grid-cols-4 lg:px-8 lg:pr-20">
           {PROJECT_1_HERO.highlights.map((item, idx) => (
             <div key={item} className="px-4 py-4 sm:px-6">
               <span className="block text-[10px] font-semibold uppercase tracking-[0.22em] text-bronze-400">

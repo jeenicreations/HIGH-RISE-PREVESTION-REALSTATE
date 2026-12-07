@@ -134,7 +134,7 @@ export function LandscapeSection() {
                   <img
                     src={img.src}
                     alt={img.alt}
-                    className="aspect-[11/12] w-full rounded-xl object-cover transition duration-500 group-hover:scale-[1.02]"
+                    className="aspect-[11/15] w-full rounded-xl object-cover transition duration-500 group-hover:scale-[1.02]"
                   />
                   <span className="absolute bottom-4 right-4 flex h-9 w-9 items-center justify-center rounded-full bg-obsidian-950/85 text-travertine-50 backdrop-blur-sm transition group-hover:bg-bronze-400 group-hover:text-obsidian-950">
                     <Maximize2 className="h-4 w-4" />

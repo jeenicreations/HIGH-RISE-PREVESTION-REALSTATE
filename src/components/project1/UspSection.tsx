@@ -230,7 +230,7 @@ export function UspSection() {
             </div>
           </Reveal>
 
-          <div className="mt-10 grid border-y border-travertine-100/12 sm:grid-cols-2 lg:grid-cols-5">
+          <div className="mt-10 grid border-y border-travertine-100/15 sm:grid-cols-2 lg:grid-cols-5">
             <div className="border-b border-travertine-100/10 p-5 sm:border-r lg:border-b-0">
               <p className="font-serif text-3xl font-medium text-bronze-300">
                 {PROJECT_1_USPS.usp4.statHeadline}
@@ -258,7 +258,7 @@ export function UspSection() {
             {PROJECT_1_USPS.usp4.pills.map((pill) => (
               <span
                 key={pill}
-                className="rounded-full border border-bronze-400/45 bg-bronze-400/12 px-4 py-1.5 text-xs font-medium text-bronze-300"
+                className="rounded-full border border-bronze-400/45 bg-bronze-400/15 px-4 py-1.5 text-xs font-medium text-bronze-300"
               >
                 {pill}
               </span>
@@ -401,7 +401,7 @@ export function UspSection() {
 
             <div className="lg:col-span-6">
               <Reveal delay={0.1}>
-                <div className="overflow-hidden rounded-2xl border border-obsidian-900/12 shadow-md">
+                <div className="overflow-hidden rounded-2xl border border-obsidian-900/15 shadow-md">
                   <div className="overflow-x-auto">
                     <table className="w-full border-collapse text-left text-sm">
                       <thead>

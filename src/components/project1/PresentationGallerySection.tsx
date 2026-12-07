@@ -95,14 +95,14 @@ export function PresentationGallerySection() {
                 key={slide.pageNumber}
                 type="button"
                 onClick={() => setViewerIndex(idx)}
-                className="group flex flex-col overflow-hidden rounded-xl border border-obsidian-900/12 bg-white text-left shadow-sm transition duration-300 hover:-translate-y-0.5 hover:border-bronze-500/60 hover:shadow-lg focus:outline-none"
+                className="group flex flex-col overflow-hidden rounded-xl border border-obsidian-900/15 bg-white text-left shadow-sm transition duration-300 hover:-translate-y-0.5 hover:border-bronze-500/60 hover:shadow-lg focus:outline-none"
               >
-                <div className="relative overflow-hidden bg-obsidian-950">
+                <div className="relative overflow-hidden bg-travertine-200">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
                     src={slide.image}
                     alt={`Presentation page ${slide.pageNumber}: ${slide.title}`}
-                    loading="lazy"
+                    decoding="async"
                     className="aspect-[16/9] w-full object-cover transition duration-500 group-hover:scale-[1.03]"
                   />
                   <span className="absolute left-2.5 top-2.5 rounded-full bg-obsidian-950/90 px-2.5 py-0.5 text-[10px] font-semibold tracking-wider text-bronze-300 backdrop-blur-sm">

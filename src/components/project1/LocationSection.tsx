@@ -79,7 +79,7 @@ export function LocationSection() {
           {/* Original Aerial Map (PDF Page 2) */}
           <div className="lg:col-span-6">
             <Reveal>
-              <div className="group overflow-hidden rounded-2xl border border-obsidian-900/12 bg-white p-3 shadow-xl">
+              <div className="group overflow-hidden rounded-2xl border border-obsidian-900/15 bg-white p-3 shadow-xl">
                 <button
                   type="button"
                   onClick={() => setMapOpen(true)}
@@ -106,7 +106,7 @@ export function LocationSection() {
 
           {/* Editorial Distance Ledger */}
           <div className="lg:col-span-6">
-            <div className="divide-y divide-obsidian-900/12 border-y border-obsidian-900/15 bg-white/80 px-6 backdrop-blur-sm">
+            <div className="divide-y divide-obsidian-900/15 border-y border-obsidian-900/15 bg-white/80 px-6 backdrop-blur-sm">
               {visibleCategories.map((cat) => {
                 const Icon = ICON_MAP[cat.id] ?? MapPin;
                 return (

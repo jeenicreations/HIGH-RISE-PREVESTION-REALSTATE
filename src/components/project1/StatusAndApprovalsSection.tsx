@@ -19,7 +19,7 @@ export function StatusAndApprovalsSection() {
             heading={PROJECT_1_CONSTRUCTION_STATUS.heading}
           />
 
-          <div className="mt-12 grid divide-y divide-obsidian-900/12 border-y border-obsidian-900/15 bg-white lg:grid-cols-3 lg:divide-x lg:divide-y-0">
+          <div className="mt-12 grid divide-y divide-obsidian-900/15 border-y border-obsidian-900/15 bg-white lg:grid-cols-3 lg:divide-x lg:divide-y-0">
             <Reveal>
               <div className="p-7 sm:p-8">
                 <span className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-emerald-800">
@@ -118,7 +118,7 @@ export function StatusAndApprovalsSection() {
                         ? "bg-bronze-400 text-obsidian-950 shadow-xl"
                         : isNext
                         ? "border border-bronze-400/50 bg-obsidian-950/70 text-travertine-50"
-                        : "border border-travertine-100/12 bg-obsidian-950/40 text-travertine-200"
+                        : "border border-travertine-100/15 bg-obsidian-950/40 text-travertine-200"
                     }`}
                   >
                     <span

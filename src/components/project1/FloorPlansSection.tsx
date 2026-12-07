@@ -102,7 +102,7 @@ export function FloorPlansSection() {
 
         {/* Eight Sizes Summary Table (PDF Page 14) */}
         <Reveal delay={0.08}>
-          <div className="mt-10 overflow-hidden rounded-2xl border border-obsidian-900/12 bg-white shadow-sm">
+          <div className="mt-10 overflow-hidden rounded-2xl border border-obsidian-900/15 bg-white shadow-sm">
             <div className="overflow-x-auto">
               <table className="w-full border-collapse text-left text-sm">
                 <thead>
@@ -158,7 +158,7 @@ export function FloorPlansSection() {
         </Reveal>
 
         {/* Interactive Filter Controls */}
-        <div className="mt-12 rounded-2xl border border-obsidian-900/12 bg-white p-5 shadow-sm sm:p-6">
+        <div className="mt-12 rounded-2xl border border-obsidian-900/15 bg-white p-5 shadow-sm sm:p-6">
           <div className="flex flex-wrap items-center justify-between gap-4 border-b border-travertine-200 pb-4">
             <div className="flex items-center gap-2 text-sm font-semibold text-obsidian-950">
               <Filter className="h-4 w-4 text-bronze-600" />
@@ -325,7 +325,7 @@ export function FloorPlansSection() {
             {filteredPlans.map((unit, idx) => (
               <article
                 key={unit.id}
-                className="group flex flex-col overflow-hidden rounded-2xl border border-obsidian-900/12 bg-white shadow-sm transition duration-300 hover:-translate-y-0.5 hover:border-bronze-500/60 hover:shadow-xl"
+                className="group flex flex-col overflow-hidden rounded-2xl border border-obsidian-900/15 bg-white shadow-sm transition duration-300 hover:-translate-y-0.5 hover:border-bronze-500/60 hover:shadow-xl"
               >
                 <div className="flex flex-wrap items-center justify-between gap-2 border-b border-travertine-200 bg-obsidian-950 px-5 py-4 text-travertine-50">
                   <div>
@@ -366,7 +366,7 @@ export function FloorPlansSection() {
                   <img
                     src={unit.floorPlanImage}
                     alt={`${unit.sizeLabel} ${unit.typeLabel} ${unit.facing}-facing floor plan (${unit.towersLabel})`}
-                    loading="lazy"
+                    decoding="async"
                     className="aspect-[1342/1000] w-full object-contain transition duration-300 group-hover:scale-[1.015]"
                   />
                   <span className="absolute bottom-4 right-4 inline-flex items-center gap-1.5 rounded-full bg-obsidian-950/90 px-3.5 py-2 text-xs font-semibold text-travertine-50 shadow-lg backdrop-blur-sm transition group-hover:bg-bronze-400 group-hover:text-obsidian-950">
@@ -408,13 +408,13 @@ export function FloorPlansSection() {
                     <button
                       type="button"
                       onClick={() => setViewerIndex(idx)}
-                      className="flex items-center gap-2.5 rounded-xl border border-obsidian-900/12 bg-white p-1.5 text-left transition hover:border-bronze-500"
+                      className="flex items-center gap-2.5 rounded-xl border border-obsidian-900/15 bg-white p-1.5 text-left transition hover:border-bronze-500"
                     >
                       {/* eslint-disable-next-line @next/next/no-img-element */}
                       <img
                         src={unit.keyPlanImage}
                         alt={unit.keyPlanLabel}
-                        loading="lazy"
+                        decoding="async"
                         className="h-16 w-12 shrink-0 object-contain"
                       />
                       <span className="text-[11px] leading-tight text-obsidian-800/80">

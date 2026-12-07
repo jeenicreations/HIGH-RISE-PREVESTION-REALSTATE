@@ -103,7 +103,7 @@ export function ClubhouseSection() {
 
         {/* Additional Amenities Bar */}
         <Reveal delay={0.15}>
-          <div className="mt-10 flex flex-col justify-between gap-4 border-b border-travertine-100/12 pb-8 lg:flex-row lg:items-center">
+          <div className="mt-10 flex flex-col justify-between gap-4 border-b border-travertine-100/15 pb-8 lg:flex-row lg:items-center">
             <p className="text-xs font-semibold uppercase tracking-[0.22em] text-bronze-300">
               Also Inside the G+8 Clubhouse
             </p>
@@ -111,7 +111,7 @@ export function ClubhouseSection() {
               {PROJECT_1_CLUBHOUSE.additionalAmenities.map((item) => (
                 <span
                   key={item}
-                  className="rounded-full border border-travertine-100/18 bg-obsidian-900 px-4 py-1.5 text-xs font-medium text-travertine-100"
+                  className="rounded-full border border-travertine-100/20 bg-obsidian-900 px-4 py-1.5 text-xs font-medium text-travertine-100"
                 >
                   {item}
                 </span>

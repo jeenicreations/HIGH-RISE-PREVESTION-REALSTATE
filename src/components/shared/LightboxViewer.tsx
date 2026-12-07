@@ -174,10 +174,10 @@ export function LightboxViewer({
       role="dialog"
       aria-modal="true"
       aria-label={currentItem.title}
-      className="fixed inset-0 z-50 flex flex-col bg-obsidian-950/96 text-travertine-50 backdrop-blur-md"
+      className="fixed inset-0 z-50 flex flex-col bg-obsidian-950/95 text-travertine-50 backdrop-blur-md"
     >
       {/* Top Toolbar */}
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-travertine-100/10 bg-obsidian-950/90 px-4 py-3 sm:px-6">
+      <div className="flex shrink-0 flex-wrap items-center justify-between gap-3 border-b border-travertine-100/15 bg-obsidian-950/95 px-4 py-3 sm:px-6">
         <div className="min-w-0 flex-1">
           <div className="flex items-center gap-2.5">
             {currentItem.badge ? (
@@ -306,61 +306,65 @@ export function LightboxViewer({
       </div>
 
       {/* Main Viewport */}
-      <div className="relative flex flex-1 overflow-hidden">
-        {items.length > 1 ? (
-          <button
-            type="button"
-            onClick={goPrev}
-            aria-label="Previous item"
-            className="absolute left-3 top-1/2 z-20 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-travertine-100/20 bg-obsidian-950/85 text-travertine-100 shadow-lg backdrop-blur-sm transition hover:border-bronze-400 hover:text-bronze-300 sm:left-5"
-          >
-            <ChevronLeft className="h-5 w-5" />
-          </button>
-        ) : null}
+      <div className="flex min-h-0 flex-1 overflow-hidden">
+        {/* Image Canvas + Left/Right Arrows */}
+        <div className="relative flex min-h-0 flex-1 overflow-hidden">
+          {items.length > 1 ? (
+            <button
+              type="button"
+              onClick={goPrev}
+              aria-label="Previous item"
+              className="absolute left-3 top-1/2 z-20 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-travertine-100/20 bg-obsidian-950/90 text-travertine-100 shadow-lg backdrop-blur-sm transition hover:border-bronze-400 hover:text-bronze-300 sm:left-5"
+            >
+              <ChevronLeft className="h-5 w-5" />
+            </button>
+          ) : null}
 
-        <div
-          className={`flex flex-1 select-none items-center justify-center overflow-hidden p-4 sm:p-8 ${
-            zoom > 1 ? (isDragging ? "cursor-grabbing" : "cursor-grab") : "cursor-zoom-in"
-          }`}
-          onClick={() => {
-            if (zoom === 1) setZoom(2);
-          }}
-          onPointerDown={handlePointerDown}
-          onPointerMove={handlePointerMove}
-          onPointerUp={handlePointerUp}
-          onPointerLeave={handlePointerUp}
-          onTouchStart={handleTouchStart}
-          onTouchEnd={handleTouchEnd}
-        >
           <div
-            className="relative flex max-h-full max-w-full items-center justify-center transition-transform duration-150 ease-out"
-            style={{
-              transform: `translate(${pan.x}px, ${pan.y}px) scale(${zoom})`,
+            className={`flex h-full w-full select-none items-center justify-center overflow-hidden px-14 py-4 sm:px-20 sm:py-6 ${
+              zoom > 1 ? (isDragging ? "cursor-grabbing" : "cursor-grab") : "cursor-zoom-in"
+            }`}
+            onClick={() => {
+              if (zoom === 1) setZoom(2);
             }}
+            onPointerDown={handlePointerDown}
+            onPointerMove={handlePointerMove}
+            onPointerUp={handlePointerUp}
+            onPointerLeave={handlePointerUp}
+            onTouchStart={handleTouchStart}
+            onTouchEnd={handleTouchEnd}
           >
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src={activeImage}
-              alt={currentItem.alt}
-              draggable={false}
-              className="max-h-[76vh] max-w-[92vw] rounded-lg bg-white object-contain shadow-2xl lg:max-w-[74vw]"
-            />
+            <div
+              className="flex h-full w-full items-center justify-center transition-transform duration-150 ease-out"
+              style={{
+                transform: `translate(${pan.x}px, ${pan.y}px) scale(${zoom})`,
+              }}
+            >
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={activeImage}
+                alt={currentItem.alt}
+                draggable={false}
+                className="max-h-full max-w-full rounded-lg bg-white object-contain shadow-2xl"
+              />
+            </div>
           </div>
+
+          {items.length > 1 ? (
+            <button
+              type="button"
+              onClick={goNext}
+              aria-label="Next item"
+              className="absolute right-3 top-1/2 z-20 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-travertine-100/20 bg-obsidian-950/90 text-travertine-100 shadow-lg backdrop-blur-sm transition hover:border-bronze-400 hover:text-bronze-300 sm:right-5"
+            >
+              <ChevronRight className="h-5 w-5" />
+            </button>
+          ) : null}
         </div>
 
-        {items.length > 1 ? (
-          <button
-            type="button"
-            onClick={goNext}
-            aria-label="Next item"
-            className="absolute right-3 top-1/2 z-20 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-travertine-100/20 bg-obsidian-950/85 text-travertine-100 shadow-lg backdrop-blur-sm transition hover:border-bronze-400 hover:text-bronze-300 sm:right-5"
-          >
-            <ChevronRight className="h-5 w-5" />
-          </button>
-        ) : null}
-
+        {/* Specifications Sidebar */}
         {currentItem.meta && currentItem.meta.length > 0 ? (
-          <aside className="hidden w-80 shrink-0 flex-col justify-between border-l border-travertine-100/10 bg-obsidian-900/80 p-6 lg:flex">
+          <aside className="hidden w-80 shrink-0 flex-col justify-between overflow-y-auto border-l border-travertine-100/15 bg-obsidian-900/90 p-6 lg:flex">
             <div>
               <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-bronze-300">
                 Unit Specifications
@@ -369,7 +373,7 @@ export function LightboxViewer({
                 {currentItem.meta.map((m) => (
                   <div
                     key={m.label}
-                    className="border-b border-travertine-100/10 pb-2.5"
+                    className="border-b border-travertine-100/15 pb-2.5"
                   >
                     <dt className="text-[11px] uppercase tracking-wider text-travertine-200/60">
                       {m.label}
@@ -381,7 +385,7 @@ export function LightboxViewer({
                 ))}
               </dl>
             </div>
-            <div className="space-y-3">
+            <div className="space-y-3 pt-4">
               {currentItem.footnote ? (
                 <p className="text-xs leading-relaxed text-travertine-200/70">
                   {currentItem.footnote}
@@ -396,7 +400,7 @@ export function LightboxViewer({
         ) : null}
       </div>
 
-      <div className="border-t border-travertine-100/10 bg-obsidian-950/90 px-4 py-2.5 text-center text-xs text-travertine-200/70 sm:px-6">
+      <div className="shrink-0 border-t border-travertine-100/15 bg-obsidian-950/95 px-4 py-2.5 text-center text-xs text-travertine-200/70 sm:px-6">
         {currentItem.meta && currentItem.meta.length > 0 ? (
           <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1 lg:hidden">
             {currentItem.meta.slice(0, 4).map((m) => (

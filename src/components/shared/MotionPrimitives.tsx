@@ -12,10 +12,10 @@ interface RevealProps {
 export function Reveal({ children, className = "", delay = 0 }: RevealProps) {
   return (
     <motion.div
-      initial={{ opacity: 0, y: 18 }}
+      initial={{ opacity: 0, y: 12 }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.12 }}
-      transition={{ duration: 0.65, delay, ease: [0.22, 1, 0.36, 1] }}
+      viewport={{ once: true, amount: "some" }}
+      transition={{ duration: 0.55, delay, ease: [0.22, 1, 0.36, 1] }}
       className={className}
     >
       {children}
@@ -40,7 +40,7 @@ export function SectionHeading({
 }: SectionHeadingProps) {
   const isDark = theme === "dark";
   return (
-    <Reveal
+    <div
       className={align === "center" ? "mx-auto max-w-3xl text-center" : "max-w-3xl"}
     >
       <div
@@ -73,6 +73,6 @@ export function SectionHeading({
           {subtitle}
         </p>
       ) : null}
-    </Reveal>
+    </div>
   );
 }

@@ -17,10 +17,10 @@ export function WhatsAppButton() {
         target="_blank"
         rel="noopener noreferrer"
         aria-label="Enquire on WhatsApp"
-        className="fixed bottom-5 right-5 z-30 flex items-center gap-2 rounded-full border border-emerald-400/40 bg-emerald-700 px-4 py-3 text-xs font-semibold uppercase tracking-wider text-white shadow-xl transition hover:scale-105 hover:bg-emerald-600 sm:bottom-7 sm:right-7"
+        title="Enquire on WhatsApp"
+        className="fixed bottom-4 right-4 z-30 flex h-12 w-12 items-center justify-center rounded-full border border-emerald-400/40 bg-emerald-700 text-white shadow-xl transition hover:scale-105 hover:bg-emerald-600 sm:bottom-6 sm:right-6"
       >
-        <MessageCircle className="h-4 w-4" />
-        <span className="hidden sm:inline">WhatsApp Enquiry</span>
+        <MessageCircle className="h-5 w-5" />
       </a>
     );
   }
@@ -28,11 +28,11 @@ export function WhatsAppButton() {
   return (
     <a
       href="#contact"
-      aria-label="Consult Mekala Vamsi on WhatsApp or Site Visit"
-      className="fixed bottom-5 right-5 z-30 flex items-center gap-2 rounded-full border border-bronze-400/50 bg-obsidian-950/95 px-4 py-3 text-xs font-semibold uppercase tracking-wider text-bronze-300 shadow-2xl backdrop-blur-md transition hover:scale-105 hover:bg-obsidian-900 sm:bottom-7 sm:right-7"
+      aria-label="Connect with Mekala Vamsi"
+      title="Connect with Mekala Vamsi"
+      className="fixed bottom-4 right-4 z-30 flex h-12 w-12 items-center justify-center rounded-full border border-bronze-400/60 bg-obsidian-950/95 text-emerald-400 shadow-2xl backdrop-blur-md transition hover:scale-105 hover:border-bronze-300 hover:bg-obsidian-900 sm:bottom-6 sm:right-6"
     >
-      <MessageCircle className="h-4 w-4 text-emerald-400" />
-      <span className="hidden sm:inline">Connect · Mekala Vamsi</span>
+      <MessageCircle className="h-5 w-5" />
     </a>
   );
 }
